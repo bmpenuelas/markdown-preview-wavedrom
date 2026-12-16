@@ -10,7 +10,7 @@
     "preview"
   ],
   "icon": "media/icon.png",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "bmpenuelas",
   "license": "MIT",
   "repository": {
@@ -53,6 +53,7 @@
     "development:extension:check:lint": "eslint src --ext .ts",
     "production:extension:package": "rds vscode package",
     "production:extension:publish": "rds vscode publish",
+    "production:extension:publish:bump": "rds vscode publish --bump minor",
     "production:extension:publish:marketplace": "rds vscode publish --registry marketplace",
     "production:extension:publish:openvsx": "rds vscode publish --registry openvsx",
     "pretest": "npm run development:extension:build && npm run development:extension:check:lint",
