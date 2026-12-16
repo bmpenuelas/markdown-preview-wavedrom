@@ -47,15 +47,15 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "package": "rds vscode package",
-    "publish:marketplace": "rds vscode publish --registry marketplace",
-    "publish:openvsx": "rds vscode publish --registry openvsx",
-    "publish": "rds vscode publish",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src --ext .ts",
+    "vscode:prepublish": "npm run development:extension:build",
+    "development:extension:build": "tsc -p ./",
+    "development:extension:serve": "tsc -watch -p ./",
+    "development:extension:check:lint": "eslint src --ext .ts",
+    "production:extension:package": "rds vscode package",
+    "production:extension:publish": "rds vscode publish",
+    "production:extension:publish:marketplace": "rds vscode publish --registry marketplace",
+    "production:extension:publish:openvsx": "rds vscode publish --registry openvsx",
+    "pretest": "npm run development:extension:build && npm run development:extension:check:lint",
     "test": "vscode-test"
   },
   "dependencies": {
